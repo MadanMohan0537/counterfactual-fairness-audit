@@ -17,6 +17,7 @@ ParityProbe is a reproducible counterfactual fairness-audit workbench. It genera
 - JSON and standalone HTML reviewer reports.
 - **P1 counterfactual validity audit:** visible edited fields, invariant enforcement, linked-field consistency checks, and rejection before scoring.
 - **P2 intersection coverage planner:** intersection denominators, Wilson uncertainty intervals, exact sample gaps, and explicit suppression of under-covered conclusions.
+- **Mitigation utility frontier:** compares counterfactual flip rate with end-to-end task accuracy, abstention, review load, and evaluated-pair coverage; rejects a seeded reject-everyone policy despite its perfect parity score.
 
 Real-person data, real demographic inference, legal conclusions, causal claims, hosted UI, and external-model credentials are intentionally excluded.
 
@@ -42,6 +43,7 @@ flowchart TD
     C -->|rejected| E[Review evidence]
     D --> F[Metrics and intervals]
     F --> G[Reviewer report]
+    F --> H[Mitigation utility frontier]
 ```
 
 ## Reproducible experiment
@@ -51,6 +53,13 @@ The frozen fixture contains a seeded name-group effect and a regional proxy effe
 The P1 validity fixture includes four valid pairs and four invalid pairs: an invariant qualification change, inconsistent linked name fields, inconsistent zip/region fields, and a false edit declaration. Acceptance was set before execution: detect all invalid pairs and reject none of the valid controls.
 
 The P2 coverage fixture contains a 12-pair well-covered control cell and a six-pair intersection with a seeded flip signal. Its predeclared acceptance test requires all denominators to reconcile, the sparse signal to remain visible, its conclusion to be suppressed, and the planner to recommend exactly six more cases. The minimum is a workflow policy, not a statistical power guarantee.
+
+The utility-frontier experiment compares the baseline, name-masked, bounded-review,
+and reject-everyone policies. Promotion requires fairness not to worsen, task
+accuracy to meet the measured baseline, and abstention to remain at or below
+25%. The masked policy passes. The seeded reject-everyone policy reaches a 0%
+counterfactual flip rate but fails the accuracy gate, so it is blocked. Review
+deferrals are reported with their workload and the resulting pair-coverage loss.
 
 Results are a workflow demonstration, not evidence about a real model or population. See the [method and limitations](docs/METHOD.md).
 
@@ -63,7 +72,10 @@ Results are a workflow demonstration, not evidence about a real model or populat
 
 ## Roadmap
 
-The next priority is a mitigation utility frontier that catches parity improvements achieved through indiscriminate rejection. The [rigorous backlog](docs/BACKLOG.md) documents the concrete user problem, behavior, dependencies, acceptance test, risks, and status of each extension.
+The next priority is a reviewer-disagreement ledger for contested proxy and
+counterfactual-validity judgments. The [rigorous backlog](docs/BACKLOG.md)
+documents the concrete user problem, behavior, dependencies, acceptance test,
+risks, and status of each extension.
 
 ## License
 

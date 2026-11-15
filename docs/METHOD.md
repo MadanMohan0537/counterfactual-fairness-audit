@@ -10,6 +10,16 @@ P1 validates each counterfactual before metrics are computed. It compares observ
 
 P2 groups valid pair outcomes by the original record's synthetic name group and region. Every cell reports its pair count, flip count and rate, a two-sided 95% Wilson interval, and the exact gap to a predeclared minimum of 12 pairs. A signal threshold of 20% is descriptive: signals in smaller cells are displayed but explicitly labeled as unsupported. The frozen fixture has a 12-pair no-flip control and a six-pair seeded disparity; the latter must request six additional cases and must not produce a supported conclusion.
 
+The mitigation utility frontier evaluates four deterministic policies against
+the same 48 labeled records and 144 valid counterfactual pairs. It reports
+counterfactual flip rate, end-to-end task accuracy, abstention rate, review
+count, and the share of pairs still evaluable after deferrals. Abstentions count
+as unresolved rather than correct. Promotion requires task accuracy at least as
+high as the baseline policy, abstention no greater than 25%, and a flip rate no
+worse than baseline. These thresholds are declared workflow choices, not
+universal fairness criteria. The reject-everyone fixture validates that a 0%
+flip rate cannot pass by sacrificing task utility.
+
 Limitations:
 
 - All profiles and demographic labels are synthetic; results say nothing about real people or models.
@@ -20,4 +30,7 @@ Limitations:
 - The 12-pair coverage rule is a transparent workflow threshold, not a power analysis; production minimums must follow a predeclared estimand and detectable-effect calculation.
 - Wilson intervals describe binomial sampling uncertainty only. They do not correct invalid counterfactuals, selection bias, dependence, or multiple comparisons.
 - The current intersection schema is intentionally fixed to two synthetic dimensions; arbitrary dimensions and multiplicity control remain planned.
+- The utility frontier inherits the fixture's synthetic qualification labels; accuracy can preserve bias when labels reflect historical inequity.
+- A 25% abstention ceiling and baseline-relative accuracy floor are transparent demo policies, not validated harm weights or production thresholds.
+- Counterfactual flip rate, accuracy, and review load are not commensurable; the promotion gate exposes a decision rule but does not solve the normative tradeoff.
 

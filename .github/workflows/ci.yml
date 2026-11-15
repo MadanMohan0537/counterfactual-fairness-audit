@@ -16,3 +16,16 @@ jobs:
       - run: python -m pip install -e .
       - run: python -m unittest discover -s tests -v
       - run: parityprobe --json /tmp/parityprobe-report.json --html /tmp/parityprobe-report.html
+      - run: |
+          python - <<'PY'
+          import json
+          report = json.load(open('/tmp/parityprobe-report.json'))
+          frontier = report['mitigation_frontier']
+          assert frontier['acceptance_passed']
+          assert frontier['seeded_reject_all_detected']
+          assert 'masked' in frontier['promotable_policies']
+          reject = next(row for row in frontier['policies'] if row['policy'] == 'reject_all')
+          assert reject['flip_rate'] == 0.0
+          assert not reject['promotion_passed']
+          PY
+
