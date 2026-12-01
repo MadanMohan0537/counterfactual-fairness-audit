@@ -18,6 +18,7 @@ ParityProbe is a reproducible counterfactual fairness-audit workbench. It genera
 - **P1 counterfactual validity audit:** visible edited fields, invariant enforcement, linked-field consistency checks, and rejection before scoring.
 - **P2 intersection coverage planner:** intersection denominators, Wilson uncertainty intervals, exact sample gaps, and explicit suppression of under-covered conclusions.
 - **Mitigation utility frontier:** compares counterfactual flip rate with end-to-end task accuracy, abstention, review load, and evaluated-pair coverage; rejects a seeded reject-everyone policy despite its perfect parity score.
+- **Reviewer-disagreement ledger:** preserves competing proxy-validity judgments and rationales by case version, reports agreement denominators, and excludes unresolved pairs from ledger headline metrics until explicit resolution.
 
 Real-person data, real demographic inference, legal conclusions, causal claims, hosted UI, and external-model credentials are intentionally excluded.
 
@@ -44,6 +45,8 @@ flowchart TD
     D --> F[Metrics and intervals]
     F --> G[Reviewer report]
     F --> H[Mitigation utility frontier]
+    C --> I[Reviewer disagreement ledger]
+    I -->|resolved| F
 ```
 
 ## Reproducible experiment
@@ -61,6 +64,18 @@ accuracy to meet the measured baseline, and abstention to remain at or below
 counterfactual flip rate but fails the accuracy gate, so it is blocked. Review
 deferrals are reported with their workload and the resulting pair-coverage loss.
 
+The disagreement experiment assigns two independent validity judgments to four
+versioned counterfactual pairs. Three pairs agree; one seeded proxy-validity
+case conflicts. Before resolution, agreement is reported as 3/4 and the
+contested pair is excluded, leaving a 3/4-pair headline cohort. A chair records
+an explicit decision and rationale, restoring the resolved pair to eligibility
+while preserving both original judgments. Duplicate labels, unknown case
+versions, undersized panels, and invalid resolutions fail closed.
+
+This workflow prevents unresolved judgment from becoming false certainty. It
+does not make the resolution correct: agreement can reflect shared assumptions,
+and exclusion can make reported metrics less representative.
+
 Results are a workflow demonstration, not evidence about a real model or population. See the [method and limitations](docs/METHOD.md).
 
 ## Responsible interpretation
@@ -72,8 +87,8 @@ Results are a workflow demonstration, not evidence about a real model or populat
 
 ## Roadmap
 
-The next priority is a reviewer-disagreement ledger for contested proxy and
-counterfactual-validity judgments. The [rigorous backlog](docs/BACKLOG.md)
+The next priority is multiple-comparison control for predeclared attribute
+families. The [rigorous backlog](docs/BACKLOG.md)
 documents the concrete user problem, behavior, dependencies, acceptance test,
 risks, and status of each extension.
 

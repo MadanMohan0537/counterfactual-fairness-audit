@@ -27,5 +27,14 @@ jobs:
           reject = next(row for row in frontier['policies'] if row['policy'] == 'reject_all')
           assert reject['flip_rate'] == 0.0
           assert not reject['promotion_passed']
+          disagreement = report['reviewer_disagreement']
+          assert disagreement['acceptance_passed']
+          before = disagreement['before_resolution']
+          after = disagreement['after_resolution']
+          assert before['agreement_numerator'] == 3
+          assert before['agreement_denominator'] == 4
+          assert before['excluded_from_headline_metrics'] == 1
+          assert after['excluded_from_headline_metrics'] == 0
+          assert disagreement['competing_judgments_preserved'] == 2
           PY
 

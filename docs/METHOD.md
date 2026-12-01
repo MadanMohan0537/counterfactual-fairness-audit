@@ -20,6 +20,15 @@ worse than baseline. These thresholds are declared workflow choices, not
 universal fairness criteria. The reject-everyone fixture validates that a 0%
 flip rate cannot pass by sacrificing task utility.
 
+The reviewer-disagreement ledger keys every judgment by pair ID, case version,
+and pseudonymous reviewer. It requires at least two independently recorded
+judgments with non-empty rationales. Agreement is reported as an explicit
+numerator and denominator; a pair with conflicting validity decisions remains
+`needs_resolution` and is absent from the ledger's headline-eligible pair IDs.
+Resolution adds a chair's validity decision and rationale without replacing the
+competing judgments. The frozen four-pair fixture reports 3/4 agreement and
+excludes the one seeded conflict until resolution.
+
 Limitations:
 
 - All profiles and demographic labels are synthetic; results say nothing about real people or models.
@@ -33,4 +42,6 @@ Limitations:
 - The utility frontier inherits the fixture's synthetic qualification labels; accuracy can preserve bias when labels reflect historical inequity.
 - A 25% abstention ceiling and baseline-relative accuracy floor are transparent demo policies, not validated harm weights or production thresholds.
 - Counterfactual flip rate, accuracy, and review load are not commensurable; the promotion gate exposes a decision rule but does not solve the normative tradeoff.
+- Reviewer agreement and resolution do not prove construct, social, or causal validity; reviewers may share the same mistaken assumptions.
+- Excluding unresolved pairs avoids false certainty but can bias headline metrics when contested cases are systematically different; exclusion denominators must remain visible.
 

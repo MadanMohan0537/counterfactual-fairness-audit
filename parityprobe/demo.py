@@ -7,6 +7,7 @@ from .frontier import mitigation_frontier
 from .intersections import plan_intersection_coverage
 from .metrics import accuracy, pair_outcomes, summarize
 from .validity import audit, filter_valid
+from .disagreements import disagreement_experiment
 
 
 def run_demo() -> dict:
@@ -33,5 +34,6 @@ def run_demo() -> dict:
         "validity": {"fixture_cases": len(fixture), "invalid_fixture": invalid, "detected_invalid": detected, "false_positives": false_positives, "results": [{"pair_id": result.pair_id, "expected_valid": expected, "actual_valid": result.valid, "violations": result.violations, "edited_fields": result.edited_fields} for result, expected in results]},
         "intersection_coverage": plan_intersection_coverage(intersection_fixture()),
         "mitigation_frontier": mitigation_frontier(records, pairs),
+        "reviewer_disagreement": disagreement_experiment(pairs),
     }
 
