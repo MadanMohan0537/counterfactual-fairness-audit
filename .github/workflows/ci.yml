@@ -36,5 +36,13 @@ jobs:
           assert before['excluded_from_headline_metrics'] == 1
           assert after['excluded_from_headline_metrics'] == 0
           assert disagreement['competing_judgments_preserved'] == 2
+          multiplicity = report['multiple_comparisons']
+          assert multiplicity['acceptance_passed']
+          assert multiplicity['family_id'] == 'synthetic-all-null-attributes'
+          assert multiplicity['hypothesis_denominator'] == 8
+          assert multiplicity['observation_denominator'] == 160
+          assert multiplicity['raw_discoveries'] == 1
+          assert multiplicity['fdr_discoveries'] == 0
+          assert multiplicity['false_findings_after_fdr'] == 0
           PY
 

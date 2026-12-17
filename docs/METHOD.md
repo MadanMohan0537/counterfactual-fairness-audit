@@ -29,6 +29,16 @@ Resolution adds a chair's validity decision and rationale without replacing the
 competing judgments. The frozen four-pair fixture reports 3/4 agreement and
 excludes the one seeded conflict until resolution.
 
+The multiple-comparison workflow registers an immutable family ID, version,
+alpha, correction method, hypothesis IDs, attributes, metrics, null rates, and
+one-sided alternatives before accepting observations. Evaluation fails closed
+unless observations cover that family exactly. Each row reports the exact
+binomial upper-tail p-value and its Benjamini–Hochberg adjusted p-value. The
+all-null fixture contains eight hypotheses with 20 observations each. One
+chance fluctuation is raw-significant at 5%; none survives FDR adjustment. The
+fixture is deliberately selected to demonstrate the control and must not be
+interpreted as an empirical false-positive-rate estimate.
+
 Limitations:
 
 - All profiles and demographic labels are synthetic; results say nothing about real people or models.
@@ -37,11 +47,12 @@ Limitations:
 - Bootstrap intervals describe sampling uncertainty in this fixture, not measurement error or legal significance.
 - The deterministic decision function is a workflow benchmark, not an LLM evaluation.
 - The 12-pair coverage rule is a transparent workflow threshold, not a power analysis; production minimums must follow a predeclared estimand and detectable-effect calculation.
-- Wilson intervals describe binomial sampling uncertainty only. They do not correct invalid counterfactuals, selection bias, dependence, or multiple comparisons.
+- Wilson intervals describe binomial sampling uncertainty only. Multiple-comparison adjustment is now reported separately and still does not correct invalid counterfactuals, selection bias, or dependence.
 - The current intersection schema is intentionally fixed to two synthetic dimensions; arbitrary dimensions and multiplicity control remain planned.
 - The utility frontier inherits the fixture's synthetic qualification labels; accuracy can preserve bias when labels reflect historical inequity.
 - A 25% abstention ceiling and baseline-relative accuracy floor are transparent demo policies, not validated harm weights or production thresholds.
 - Counterfactual flip rate, accuracy, and review load are not commensurable; the promotion gate exposes a decision rule but does not solve the normative tradeoff.
 - Reviewer agreement and resolution do not prove construct, social, or causal validity; reviewers may share the same mistaken assumptions.
 - Excluding unresolved pairs avoids false certainty but can bias headline metrics when contested cases are systematically different; exclusion denominators must remain visible.
+- Benjamini–Hochberg controls expected false-discovery proportion under its assumptions; it can reduce power, does not validate the registered hypotheses, and an adjusted non-finding is not evidence of fairness.
 

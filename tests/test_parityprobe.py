@@ -98,6 +98,8 @@ class ParityProbeTests(unittest.TestCase):
         output = render_html(run_demo())
         self.assertIn("not a legal determination", output)
         self.assertIn("Mitigation comparison", output)
+        self.assertIn("Multiple-comparison control", output)
+        self.assertIn("Adjusted p", output)
 
     def test_intersection_fixture_is_reproducible(self):
         self.assertEqual(intersection_fixture(), intersection_fixture())

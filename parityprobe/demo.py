@@ -6,6 +6,7 @@ from .fixtures import intersection_fixture, validity_fixture
 from .frontier import mitigation_frontier
 from .intersections import plan_intersection_coverage
 from .metrics import accuracy, pair_outcomes, summarize
+from .multiplicity import null_family_experiment
 from .validity import audit, filter_valid
 from .disagreements import disagreement_experiment
 
@@ -35,5 +36,6 @@ def run_demo() -> dict:
         "intersection_coverage": plan_intersection_coverage(intersection_fixture()),
         "mitigation_frontier": mitigation_frontier(records, pairs),
         "reviewer_disagreement": disagreement_experiment(pairs),
+        "multiple_comparisons": null_family_experiment(),
     }
 
